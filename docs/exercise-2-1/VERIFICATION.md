@@ -1,0 +1,35 @@
+# Verification: Exercise 2.1
+
+## Environment
+
+| Item | Value or source | Evidence status |
+| --- | --- | --- |
+| Operating system | Windows and PowerShell | Observed |
+| Node.js | v26.12.1, from previous project terminal output | Observed |
+| npm | Version not recorded | NOT_VERIFIED |
+| React | Version declared in the repository package manifest; verify on this branch | NOT_VERIFIED |
+| Vite | Version declared in the repository package manifest; verify on this branch | NOT_VERIFIED |
+| Exercise branch | `exercise/2-1` | Observed |
+| Base branch | `main` | Branch was created from the main starter commit |
+| Pusher and Firebase | Not yet installed or configured | NOT_RUN |
+
+## Verification matrix
+
+| ID | Acceptance criteria | Command or action | Actual result | Status |
+| --- | --- | --- | --- | --- |
+| V-01 | AC-01, AC-02, AC-03 | Review room subscription lifecycle and verify cleanup | Not run | NOT_RUN |
+| V-02 | AC-04 | Search source and staged diff for hardcoded credentials | Not run | NOT_RUN |
+| V-03 | AC-05 | Review Firebase imports and initialization | Not run | NOT_RUN |
+| V-04 | AC-06, AC-07 | Inspect the demo in a browser, use keyboard, and check a narrow viewport | Not run | NOT_RUN |
+| V-05 | AC-08 | Run lint, automated tests if added, and production build | Not run | NOT_RUN |
+| V-06 | Git completion | Review staged diff, commit, push, compare local and remote hashes | Not performed | NOT_RUN |
+
+## Test-driven development record
+
+- RED: No RED evidence recorded.
+- GREEN: No GREEN evidence recorded.
+- Do not claim test results until the corresponding command or manual check has actually run.
+
+## Current limitations
+
+Exercise 2.1 implementation and verification have not started. The repository branch currently points to the main starter. Pusher and Firebase credentials or project configuration have not been provided.
