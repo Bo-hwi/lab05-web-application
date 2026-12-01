@@ -47,3 +47,17 @@ Exercise 2.1 implementation and verification have not started. The repository br
 
 
 Dependency installation and baseline checks are now complete. `npm audit` found 0 vulnerabilities, `npm run lint` completed successfully, and `npm run build` completed successfully. These checks do not verify Exercise 2.1 functionality, which has not been implemented yet.
+
+
+## Firebase configuration verification
+
+| Check | Command or action | Actual result | Status |
+| --- | --- | --- | --- |
+| Environment example | Reviewed `.env.example` | Contains placeholder Firebase and Pusher values only | PASS |
+| Local environment protection | `git check-ignore -v .env.local` | `.env.local` is ignored by `.gitignore` rule `.env.*` | PASS |
+| Firebase modular configuration | Reviewed `src/lib/firebase.js` | Uses modular `initializeApp`, `getApps`, `getApp`, `getAuth`, and `GoogleAuthProvider`; reads values from `import.meta.env` | PASS |
+| Lint after Firebase configuration | `npm run lint` | Completed without reported errors | PASS |
+| Production build after Firebase configuration | `npm run build` | Vite 8.4.0 build completed successfully | PASS |
+| Live Firebase sign-in | Browser sign-in with a configured Firebase project | Not performed; no live project configuration or sign-in UI verified | NOT_RUN |
+
+The lint and build checks verify code quality and bundling. They do not prove that Firebase authentication works against a live project.
