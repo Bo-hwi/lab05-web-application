@@ -33,3 +33,17 @@
 ## Current limitations
 
 Exercise 2.1 implementation and verification have not started. The repository branch currently points to the main starter. Pusher and Firebase credentials or project configuration have not been provided.
+
+
+## Dependency verification update
+
+| Check | Command | Observed result | Status |
+| --- | --- | --- | --- |
+| Firebase and Pusher installation | `npm ls firebase pusher-js` | Firebase 13.4.0 and pusher-js 8.6.0 installed | PASS |
+| gRPC dependency version | `npm ls @grpc/grpc-js` | `@grpc/grpc-js@1.14.7` installed under Firebase Firestore | PASS |
+| Dependency security audit | `npm audit` | Found 0 vulnerabilities | PASS |
+
+`npm install` reported that install scripts for `@firebase/util` and `protobufjs` are not yet approved. They were not approved during this check.
+
+
+Dependency installation and baseline checks are now complete. `npm audit` found 0 vulnerabilities, `npm run lint` completed successfully, and `npm run build` completed successfully. These checks do not verify Exercise 2.1 functionality, which has not been implemented yet.
