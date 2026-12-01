@@ -38,3 +38,12 @@
 ## Current limitations
 
 The repository had no backend when this exercise began. Express setup, MongoDB connection, API behavior, automated tests, lint/build after backend changes, commit, and push remain unverified.
+
+## Dependency verification
+
+| Check | Command | Observed result | Status |
+| --- | --- | --- | --- |
+| Express and Mongoose versions | `npm ls express mongoose` | Express 5.3.0; Mongoose 8.24.11 | PASS |
+| Dependency security audit | `npm audit` | Found 0 vulnerabilities | PASS |
+
+This audit covers the installed dependency tree represented by the current lockfile. It does not verify application behavior.
