@@ -21,34 +21,28 @@ Use a small local reel fixture. Reel content and video assets are demonstration 
 | AC-05 | Observer lifecycle | The observer disconnects during effect cleanup and handles missing browser support safely | Code review and browser check |
 | AC-06 | Native marquee | Any ticker uses CSS keyframes, with a reduced-motion alternative; no `react-ticker` dependency is added | Dependency and CSS review |
 | AC-07 | Semantic controls | Playback or mute controls are native buttons with accessible names and keyboard operation | Code review and keyboard check |
-| AC-08 | Dependency scope | No MUI v4 or `react-ticker` package is added | package manifest review |
+| AC-08 | Dependency scope | No MUI v4 or `react-ticker` package is added | Package manifest review |
 | AC-09 | Responsive and usable reels | Reel content and controls remain visible and operable at narrow widths | Manual browser check |
 
 ## Tasks
 
 | ID | Task | Dependencies | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| T0 | Confirm branch and create exercise documentation | None | IN_PROGRESS | Branch `exercise/1-1` from `main`; clean working tree |
-| T1 | Add local reel fixture and ReelCard structure | T0 | TODO | Code review and rendered reels |
-| T2 | Add vertical viewport and scroll-snap styling | T1 | TODO | CSS review and manual scrolling |
-| T3 | Add IntersectionObserver playback and cleanup | T1 | TODO | Code review and play/pause browser check |
-| T4 | Add accessible controls and optional native marquee | T2, T3 | TODO | Keyboard and reduced-motion checks |
-| T5 | Run final checks, update evidence, commit, and push | T4 | TODO | Lint, build, browser checks, staged diff, and remote hash |
+| T0 | Confirm branch and create exercise documentation | None | DONE | Branch is `exercise/1-1`, created from `main` at `0edb668`; exercise documentation exists |
+| T1 | Add reel fixture and ReelCard structure | T0 | DONE | Reel interface rendered in the browser; production build transformed 19 modules |
+| T2 | Add vertical viewport and scroll-snap styling | T1 | DONE | User confirmed smooth scrolling between reels |
+| T3 | Add IntersectionObserver playback and cleanup | T1 | DONE | Browser Console showed the previous reel paused and the visible reel playing after scroll |
+| T4 | Add accessible controls and optional native marquee | T2, T3 | DONE | User confirmed audio, keyboard, and responsive checks passed |
+| T5 | Run final checks, update evidence, commit, and push | T4 | IN_PROGRESS | Lint, build, whitespace, and browser checks passed; commit, push, and remote hash comparison remain |
 
 Move tasks to DONE only after recording evidence in VERIFICATION.md.
 
 ## Commit plan
 
-This exercise has a focused frontend scope. Plan approximately four to six meaningful commits rather than creating artificial changes to reach fifteen.
+This exercise has a focused frontend scope. The initial planning commit is already complete. The implementation and final evidence are being reviewed together as one coherent change. Do not create artificial commits to meet a target count.
 
-1. `docs: plan exercise 1.1 acceptance criteria and verification`
-2. `feat: add reel fixture and card structure`
-3. `feat: add vertical scroll-snap reel viewport`
-4. `feat: control reel playback with IntersectionObserver`
-5. `feat: add accessible reel controls and native marquee`
-6. `docs: record exercise 1.1 verification and audit`
-
-Adjust the plan to match actual changes. Stage only exercise files and review the staged diff before each commit.
+1. `docs: plan exercise 1.1 acceptance criteria and verification` (completed)
+2. `feat: complete vertical reels exercise` (pending)
 
 ## Completion criteria
 

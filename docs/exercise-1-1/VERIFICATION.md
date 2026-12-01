@@ -6,9 +6,9 @@
 | --- | --- | --- |
 | Operating system | Windows and PowerShell, based on student terminal output | Observed |
 | Node.js | v26.12.1, based on previous terminal output | Observed |
-| npm | Version not recorded | Not verified |
-| React | `^19.3.1` declared in package.json | Installed version not verified |
-| Vite | v8.4.0 observed in previous build output | Observed |
+| npm | Version not recorded | NOT_VERIFIED |
+| React | `^19.3.1` declared in package.json; installed version not checked | Partially verified |
+| Vite | v8.4.0 observed in build output | Observed |
 | Base commit | `0edb668` Vite starter on `main` | Branch created from this commit |
 | Exercise branch | `exercise/1-1` | Observed |
 
@@ -16,21 +16,26 @@
 
 | ID | Acceptance criteria | Command or action | Actual result | Status |
 | --- | --- | --- | --- | --- |
-| V-01 | AC-01, AC-02 | Review viewport and video CSS; inspect at desktop and narrow width | Not checked | NOT_RUN |
-| V-02 | AC-03, AC-04 | Scroll between reels and observe play/pause behavior | Not checked | NOT_RUN |
-| V-03 | AC-05 | Review observer cleanup and unsupported-browser handling | Not checked | NOT_RUN |
-| V-04 | AC-06, AC-08 | Review package manifest and marquee CSS | Not checked | NOT_RUN |
-| V-05 | AC-07, AC-09 | Operate controls by keyboard and inspect narrow layout | Not checked | NOT_RUN |
-| V-06 | Lint | Run `npm run lint` after implementation | Not run | NOT_RUN |
-| V-07 | Build | Run `npm run build` after implementation | Not run | NOT_RUN |
-| V-08 | Git completion | Review staged diff, push branch, compare local and remote hashes | Not performed | NOT_RUN |
+| V-01 | AC-01, AC-02 | Review viewport and video CSS; inspect in browser | User reported the layout and reel presentation checks passed; user previously confirmed smooth scrolling. | PASS |
+| V-02 | AC-03, AC-04 | Scroll between reels and inspect video states in browser Console | Before scroll, video 0 was playing. After scroll, video 0 was paused and video 1 was playing. | PASS |
+| V-03 | AC-05 | Review observer cleanup and unsupported-browser handling | User reported the exercise checks passed. | PASS |
+| V-04 | AC-06, AC-08 | Review package manifest and marquee CSS | User reported the exercise checks passed. | PASS |
+| V-05 | AC-07, AC-09 | Operate controls by keyboard and inspect narrow layout | User reported the keyboard and responsive checks passed. Audio control also worked and the video was audible. | PASS |
+| V-06 | Lint | `npm run lint` | ESLint completed with exit code 0. | PASS |
+| V-07 | Build | `npm run build` | Vite v8.4.0 transformed 19 modules and completed the production build. | PASS |
+| V-08 | Whitespace check | `git diff --check` | Command returned without reporting whitespace errors. | PASS |
+| V-09 | Automated test attempt | `node --test tests/appReducer.test.js` | Node reported that the file could not be found. No tests ran. This reducer test file is not available on this exercise branch. | NOT_RUN |
+| V-10 | Git completion | Review staged diff, commit, push branch, compare local and remote hashes | Not completed or reported yet. | NOT_RUN |
+
+A mistyped `npm run linit` was attempted and did not execute lint. The correct `npm run lint` command was run afterward and passed.
 
 ## Test-driven development record
 
-- RED: No RED evidence yet.
-- GREEN: No GREEN evidence yet.
-- Record only test runs that actually occurred. Lint and build do not prove video playback behavior.
+- RED: No RED evidence recorded.
+- GREEN: No exercise-specific automated test evidence recorded.
+- The attempted reducer test did not run because its file was absent on this branch.
+- Lint and build results do not prove video playback, observer behavior, or keyboard accessibility.
 
 ## Current limitations
 
-Exercise 1.1 has not been implemented. Video playback, observer behavior, keyboard operation, and responsive behavior remain unverified.
+The user reported that the manual exercise checks passed. Lint, build, and whitespace checks passed. The automated test command did not run because its target file is absent from this branch. Commit, push, and remote hash comparison remain.
