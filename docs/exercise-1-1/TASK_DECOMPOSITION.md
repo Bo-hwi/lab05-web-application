@@ -53,3 +53,12 @@ This exercise has a focused frontend scope. The initial planning commit is alrea
 - Lint, build, keyboard, and browser results are recorded.
 - The branch is pushed and local HEAD matches remote `exercise/1-1`.
 - The exercise branch is not merged into `main`.
+
+## Automated test follow-up
+
+| ID | Task | Dependencies | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| T6 | Add automated tests for ReelCard playback and audio controls | T1, T3, T4 | DONE | `npm test`: 1 file passed, 3 tests passed, 0 failed |
+| T7 | Record follow-up verification, commit, and push test changes | T6 | IN_PROGRESS | Test passed; lint and build passed; follow-up commit and remote verification are pending |
+
+The original feature commit was pushed as `21755b84d1c8bc2dd2d3f78785a6ef486c82deb1`. This is a focused follow-up test commit. No extra commits will be created just to reach a target count.

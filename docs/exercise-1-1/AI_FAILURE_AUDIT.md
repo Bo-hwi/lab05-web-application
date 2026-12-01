@@ -21,3 +21,7 @@
 ## Update rule
 
 Record an AI failure only when there is observable evidence. Include the task ID, evidence, cause, impact, correction, and retest result. Do not record ordinary risks as observed failures.
+
+## Automated test follow-up
+
+The earlier AI guidance error recommending the missing reducer test remains recorded above. A separate ReelCard test suite was added and passed with Vitest. No new AI failure was observed during this test setup.

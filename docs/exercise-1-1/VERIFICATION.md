@@ -39,3 +39,15 @@ A mistyped `npm run linit` was attempted and did not execute lint. The correct `
 ## Current limitations
 
 The user reported that the manual exercise checks passed. Lint, build, and whitespace checks passed. The automated test command did not run because its target file is absent from this branch. Commit, push, and remote hash comparison remain.
+
+## Automated test follow-up (2026-12-01)
+
+| ID | Scope | Command | Actual result | Status |
+| --- | --- | --- | --- | --- |
+| V-13 | ReelCard observer and audio behavior | `npm test` | Vitest v5.1.2 ran 1 test file. All 3 tests passed, 0 failed. Tests cover the 0.75 visibility threshold, play/pause behavior, observer cleanup on unmount, and audio mute toggling. | PASS |
+| V-14 | Lint after adding test tooling | `npm run lint` | User reported exit code 0. | PASS |
+| V-15 | Build after adding test tooling | `npm run build` | Vite v8.4.0 transformed 19 modules and completed with exit code 0. | PASS |
+
+No RED evidence was observed. The tests passed on the first recorded run, so record the run as GREEN without claiming TDD RED evidence.
+
+The earlier `node --test tests/appReducer.test.js` attempt remains NOT_RUN because that file is absent on this branch. It is separate from the ReelCard tests above. The Vitest tests use a mocked IntersectionObserver and mocked media methods; they do not replace the manual browser checks for actual audio output.
