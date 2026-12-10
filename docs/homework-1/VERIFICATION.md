@@ -12,6 +12,7 @@ Rule: every "Actual result" cell holds output that was really produced and paste
 | Installed Mongoose (`server/package-lock.json`) | `8.24.13` |
 | Installed Express | `5.3.0` |
 | Test database | `mongodb-memory-server` 12.0.0 (a real `mongod` binary started per test file) |
+| Demo database when Atlas is unreachable | `npm --prefix server run dev:memory` (in-memory `mongod`, seeded with the 6 sample reels) |
 
 ## Automated checks (run on commit `7eb8261`)
 
@@ -45,13 +46,14 @@ Rule: every "Actual result" cell holds output that was really produced and paste
 
 | Check | Command / action | Actual result (pasted) | AC |
 |---|---|---|---|
-| Endorse 200 then 409 against Atlas | `Invoke-RestMethod -Method Patch` twice with the same `X-Voter-Id` | NOT RUN — see "Not run" | AC-02, AC-03 |
+| Live API, in-memory demo server | `npm --prefix server run dev:memory`, then `Invoke-RestMethod` GET and two `PATCH` calls with the same `X-Voter-Id` | `reels: 6` / `first: signed=True endorsements=1` / `second: 409 {"error":"Already endorsed"}` | AC-01, AC-02, AC-03 |
+| Endorse 200 then 409 against Atlas | Same calls with `npm --prefix server start` | NOT RUN — see "Not run" | AC-02, AC-03 |
 | Case timeline sources | Open every URL in `src/data/caseTimeline.js` | Opened 2026-12-11: `invenglobal.com/articles/26396` (Sep 21 confirmation and disciplinary proceedings), `/26456` (Sep 23 permanent bans, appeal possible), `/26457` (Sep 23 team statements) | AC-14 |
 | Split context in DevTools Profiler | React DevTools Profiler while changing page | NOT RUN — covered by `ThemeToggle.test.jsx` | AC-09 |
 | Fast scroll auto-pause | Scroll the feed quickly in a browser | NOT RUN — covered by `ReelCard.test.jsx` | AC-10 |
 | Reduced motion | DevTools → Rendering → `prefers-reduced-motion: reduce` | NOT RUN — rule present in `src/App.css` (`@media (prefers-reduced-motion: reduce)` sets `animation: none`) | AC-12 |
 | Mobile layout, touch targets, contrast | DevTools device mode | NOT RUN | AC-13 |
-| Lighthouse Accessibility | DevTools → Lighthouse → Accessibility | NOT RUN | AC-17 |
+| Lighthouse Accessibility | Chrome DevTools → Lighthouse 13.5.0 → Accessibility, `http://localhost:5173/` with the in-memory API | **100** (emulated desktop, 2026-12-11 03:39). One manual item: `<video>` elements have no captions `<track>` (sample trailer has no caption file). Screenshot: `screenshots/lighthouse-accessibility.png` | AC-17 |
 
 ## Audit reproductions (red evidence)
 
@@ -66,19 +68,19 @@ All three runs were on commit `ec0d4db`. The defective route was copied over `se
 
 | Check | Reason |
 |---|---|
-| Endorse 200 → 409 against MongoDB Atlas | The local machine (public IP `14.226.226.1`, listed and Active in the Atlas IP Access List) could not open a session: `MongooseServerSelectionError - ... SSL routines:ssl3_read_bytes:tlsv1 alert internal error ... SSL alert number 80` on `shard-00-00` and `shard-00-01`, while `shard-00-02` answered `RSSecondary`. `Test-NetConnection ... -Port 27017` returned `TcpTestSucceeded True`. Unchanged after about 1 h 45 min. The same behaviour is verified by `server/test/endorse.test.js` against a real `mongod`. Atlas connectivity must be resolved before Homework 3 deployment. |
+| Endorse 200 → 409 against MongoDB Atlas (the in-memory run above covers the same calls) | The local machine (public IP `14.226.226.1`, listed and Active in the Atlas IP Access List) could not open a session: `MongooseServerSelectionError - ... SSL routines:ssl3_read_bytes:tlsv1 alert internal error ... SSL alert number 80` on `shard-00-00` and `shard-00-01`, while `shard-00-02` answered `RSSecondary`. `Test-NetConnection ... -Port 27017` returned `TcpTestSucceeded True`. Unchanged after about 1 h 45 min. The same behaviour is verified by `server/test/endorse.test.js` against a real `mongod`. Atlas connectivity must be resolved before Homework 3 deployment. |
 | `npm --prefix server run seed` against Atlas | Same Atlas TLS rejection (`seed exit: 1`). |
 | DevTools Profiler, fast scroll, reduced motion, device mode | Replaced by the automated tests listed above; screenshots not taken. |
-| Lighthouse Accessibility | Not executed in this session. |
+| Lighthouse on mobile emulation | Only the desktop emulation was run. |
 
 ## Rubric mapping (slide 33)
 
 | Rubric item | Points | Homework 1 evidence |
 |---|---|---|
 | 1. State and derived rendering: pure `useReducer`, split context, zero redundant `useEffect`, derived view state, `AbortController` on unmount, stable `_id` keys | 25 | AC-07, AC-08, AC-09: `appReducer.test.js` (11 tests), `ReelsSection.test.jsx`, `ThemeToggle.test.jsx` |
-| 2. Reels and Mongoose 8: scroll-snap, `object-fit: cover`, IntersectionObserver with guarded `play().catch()`, Express 5 async errors, atomic `$inc` | 25 | AC-01 to AC-06, AC-10: `endorse.test.js`, `reels.test.js`, `ReelCard.test.jsx`; red evidence A1, A2 |
+| 2. Reels and Mongoose 8: scroll-snap, `object-fit: cover`, IntersectionObserver with guarded `play().catch()`, Express 5 async errors, atomic `$inc` | 25 | AC-01 to AC-06, AC-10: live in-memory API run, `endorse.test.js`, `reels.test.js`, `ReelCard.test.jsx`; red evidence A1, A2 |
 | 3. Real-time concurrency, security and auth guard | 20 | Homework 3 |
 | 4. WebMCP consent gate and `llms.txt` | 30 (shared) | Homework 2 |
-| 4. WCAG 2.2 AA score ≥ 95, 44 px targets, 4.5:1 contrast | 30 (shared) | 44 px minimums and `prefers-reduced-motion` in `src/App.css`; Lighthouse NOT RUN |
-| 4. `AI_FAILURE_AUDIT.md` hallucination log (15% of grade) | 30 (shared) | `AI_FAILURE_AUDIT.md`: 2 reproduced slide defects, 6 observed AI failures |
+| 4. WCAG 2.2 AA score ≥ 95, 44 px targets, 4.5:1 contrast | 30 (shared) | Lighthouse Accessibility 100 (desktop); 44 px minimums and `prefers-reduced-motion` in `src/App.css` |
+| 4. `AI_FAILURE_AUDIT.md` hallucination log (15% of grade) | 30 (shared) | `AI_FAILURE_AUDIT.md`: 2 reproduced slide defects, 7 observed AI failures |
 | Penalty: committed secrets (−20), unhandled Mongoose callback crashes, uncleaned WebSocket leaks | — | Strict secret scan exit 1; no Mongoose callbacks |
