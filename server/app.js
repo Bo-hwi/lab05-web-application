@@ -1,8 +1,14 @@
 import cors from 'cors'
 import express from 'express'
+import { createRateLimiter } from './middleware/rateLimit.js'
+import { createAgentRouter } from './routes/agent.js'
 import { createReelsRouter } from './routes/reels.js'
 
-export function createApp({ clientOrigin = 'http://localhost:5173', voterSalt } = {}) {
+export function createApp({
+  clientOrigin = 'http://localhost:5173',
+  voterSalt,
+  rateLimit = { limit: 100, windowMs: 60_000 },
+} = {}) {
   const app = express()
 
   // Render and other hosts sit behind one proxy hop.
@@ -15,6 +21,7 @@ export function createApp({ clientOrigin = 'http://localhost:5173', voterSalt } 
   })
 
   app.use(createReelsRouter({ voterSalt }))
+  app.use(createAgentRouter({ rateLimiter: createRateLimiter(rateLimit) }))
 
   app.use((req, res) => {
     res.status(404).json({ error: 'Not found' })
