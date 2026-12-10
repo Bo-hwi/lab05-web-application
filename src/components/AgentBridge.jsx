@@ -1,12 +1,16 @@
+import { draftCommunityAppeal } from '../agent/draftAppealTool.js'
 import { readOnlyTools } from '../agent/tools.js'
 import { useEvidenceMcp } from '../hooks/useEvidenceMcp.js'
+import { ConsentDialog } from './ConsentDialog.jsx'
+
+const agentTools = [...readOnlyTools, draftCommunityAppeal]
 
 function reportRegistrationError(name, err) {
   console.warn(`WebMCP tool "${name}" could not be registered:`, err)
 }
 
-// Invisible: exposes the app's evidence features to browser agents.
+// Exposes the app's evidence features to browser agents and hosts the consent dialog.
 export function AgentBridge() {
-  useEvidenceMcp(readOnlyTools, reportRegistrationError)
-  return null
+  useEvidenceMcp(agentTools, reportRegistrationError)
+  return <ConsentDialog />
 }

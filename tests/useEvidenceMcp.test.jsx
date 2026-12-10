@@ -32,14 +32,14 @@ afterEach(() => {
 })
 
 describe('useEvidenceMcp lifecycle', () => {
-  it('registers both read-only tools with an AbortSignal', async () => {
+  it('registers all three tools with an AbortSignal', async () => {
     const context = createModelContext()
     document.modelContext = context
 
     render(<AgentBridge />)
-    await vi.waitFor(() => expect(context.registerTool).toHaveBeenCalledTimes(2))
+    await vi.waitFor(() => expect(context.registerTool).toHaveBeenCalledTimes(3))
 
-    expect(activeTools(context)).toEqual(['queryEvidenceTelemetry', 'compareBanTimeline'])
+    expect(activeTools(context)).toEqual(['queryEvidenceTelemetry', 'compareBanTimeline', 'draftCommunityAppeal'])
     for (const [, options] of context.registerTool.mock.calls) {
       expect(options.signal).toBeInstanceOf(AbortSignal)
     }
@@ -50,7 +50,7 @@ describe('useEvidenceMcp lifecycle', () => {
     document.modelContext = context
 
     const { unmount } = render(<AgentBridge />)
-    await vi.waitFor(() => expect(context.registerTool).toHaveBeenCalledTimes(2))
+    await vi.waitFor(() => expect(context.registerTool).toHaveBeenCalledTimes(3))
     unmount()
 
     expect(activeTools(context)).toEqual([])
@@ -61,12 +61,13 @@ describe('useEvidenceMcp lifecycle', () => {
     document.modelContext = context
 
     const { unmount } = render(<AgentBridge />)
-    await vi.waitFor(() => expect(context.registerTool).toHaveBeenCalledTimes(2))
+    await vi.waitFor(() => expect(context.registerTool).toHaveBeenCalledTimes(3))
     unmount()
 
     expect(context.unregisterTool.mock.calls.map(([name]) => name)).toEqual([
       'queryEvidenceTelemetry',
       'compareBanTimeline',
+      'draftCommunityAppeal',
     ])
   })
 
@@ -79,9 +80,9 @@ describe('useEvidenceMcp lifecycle', () => {
         <AgentBridge />
       </StrictMode>,
     )
-    await vi.waitFor(() => expect(context.registerTool.mock.calls.length).toBeGreaterThanOrEqual(2))
+    await vi.waitFor(() => expect(context.registerTool.mock.calls.length).toBeGreaterThanOrEqual(3))
 
-    expect(activeTools(context)).toEqual(['queryEvidenceTelemetry', 'compareBanTimeline'])
+    expect(activeTools(context)).toEqual(['queryEvidenceTelemetry', 'compareBanTimeline', 'draftCommunityAppeal'])
   })
 
   it('does nothing and throws nothing without WebMCP (fallback guard)', () => {

@@ -453,3 +453,62 @@ h1 {
     gap: 0.5rem;
   }
 }
+
+/* Consent dialog for agent write actions. */
+.consent-dialog {
+  width: min(100% - 2rem, 34rem);
+  padding: 1.5rem;
+  border: 2px solid var(--selected-background, #c7d2fe);
+  border-radius: 0.875rem;
+  background: #111827;
+  color: #f9fafb;
+}
+
+.consent-dialog::backdrop {
+  background: rgb(0 0 0 / 70%);
+}
+
+.consent-dialog h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.consent-label,
+.consent-tool {
+  margin: 0.5rem 0;
+}
+
+.consent-payload {
+  max-height: 14rem;
+  overflow: auto;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #1f2937;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.consent-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.consent-dialog .control {
+  border-color: #9ca3af;
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+.consent-dialog .consent-approve {
+  border-color: #c7d2fe;
+  background: #c7d2fe;
+  color: #111827;
+}
+
+.consent-dialog .control:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
