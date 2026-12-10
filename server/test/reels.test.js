@@ -28,7 +28,7 @@ before(async () => {
   mongo = await MongoMemoryServer.create()
   await mongoose.connect(mongo.getUri())
   await Promise.all([EvidenceReel.init(), AppealSignature.init()])
-  app = createApp()
+  app = createApp({ voterSalt: 'test-salt' })
 })
 
 after(async () => {

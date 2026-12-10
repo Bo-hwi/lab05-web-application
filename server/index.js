@@ -11,7 +11,10 @@ await connectDatabase(process.env.MONGODB_URI)
 // exists when the first endorsement arrives (audit risk R2).
 await Promise.all([EvidenceReel.init(), AppealSignature.init()])
 
-const app = createApp({ clientOrigin: process.env.CLIENT_ORIGIN })
+const app = createApp({
+  clientOrigin: process.env.CLIENT_ORIGIN,
+  voterSalt: process.env.VOTER_SALT,
+})
 
 app.listen(port, () => {
   console.log(`API listening on http://localhost:${port}`)

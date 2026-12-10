@@ -1,8 +1,8 @@
 import cors from 'cors'
 import express from 'express'
-import { reelsRouter } from './routes/reels.js'
+import { createReelsRouter } from './routes/reels.js'
 
-export function createApp({ clientOrigin = 'http://localhost:5173' } = {}) {
+export function createApp({ clientOrigin = 'http://localhost:5173', voterSalt } = {}) {
   const app = express()
 
   // Render and other hosts sit behind one proxy hop.
@@ -14,7 +14,7 @@ export function createApp({ clientOrigin = 'http://localhost:5173' } = {}) {
     res.json({ status: 'ok' })
   })
 
-  app.use(reelsRouter)
+  app.use(createReelsRouter({ voterSalt }))
 
   app.use((req, res) => {
     res.status(404).json({ error: 'Not found' })
