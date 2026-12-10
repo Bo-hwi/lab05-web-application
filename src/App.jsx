@@ -1,86 +1,57 @@
-import { useContext } from 'react'
-import { AppDispatchContext, AppStateContext } from './context/AppContexts.js'
+import { CaseTimeline } from './components/CaseTimeline.jsx'
 import { EvidenceGrid } from './components/EvidenceGrid.jsx'
-import { ReelCard } from './components/ReelCard.jsx'
+import { ReelsSection } from './components/ReelsSection.jsx'
+import { ThemeToggle } from './components/ThemeToggle.jsx'
+import { useAppDispatch, useAppState } from './context/hooks.js'
 import { sampleClips } from './data/clips.js'
-import { sampleReels } from './data/reels.js'
 import './App.css'
 
-function ThemeToggle() {
-  const { theme } = useContext(AppStateContext)
-  const dispatch = useContext(AppDispatchContext)
-
-  return (
-    <div className="theme-setting">
-      <button
-        type="button"
-        className="control theme-toggle"
-        aria-pressed={theme === 'dark'}
-        onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
-      >
-        Dark theme
-      </button>
-      <span className="theme-status" aria-hidden="true">
-        {theme === 'dark' ? 'On' : 'Off'}
-      </span>
-    </div>
-  )
-}
+const TABS = [
+  { value: 'reels', label: 'Reels' },
+  { value: 'evidence', label: 'Evidence' },
+  { value: 'timeline', label: 'Case timeline' },
+]
 
 function SectionControls() {
-  const { activeTab } = useContext(AppStateContext)
-  const dispatch = useContext(AppDispatchContext)
+  const { activeTab } = useAppState()
+  const dispatch = useAppDispatch()
 
   return (
     <div className="section-controls" role="group" aria-label="Archive sections">
-      <button
-        type="button"
-        className="control"
-        aria-pressed={activeTab === 'reels'}
-        onClick={() => dispatch({ type: 'SET_ACTIVE_TAB', payload: 'reels' })}
-      >
-        Reels
-      </button>
-      <button
-        type="button"
-        className="control"
-        aria-pressed={activeTab === 'evidence'}
-        onClick={() => dispatch({ type: 'SET_ACTIVE_TAB', payload: 'evidence' })}
-      >
-        Evidence
-      </button>
+      {TABS.map((tab) => (
+        <button
+          key={tab.value}
+          type="button"
+          className="control"
+          aria-pressed={activeTab === tab.value}
+          onClick={() => dispatch({ type: 'SET_ACTIVE_TAB', payload: tab.value })}
+        >
+          {tab.label}
+        </button>
+      ))}
     </div>
   )
 }
 
 function ActiveSection() {
-  const { activeTab } = useContext(AppStateContext)
+  const { activeTab } = useAppState()
 
-  if (activeTab === 'evidence') {
-    return <EvidenceGrid clips={sampleClips} />
-  }
-
-  return (
-    <section className="reel-feed" aria-label="Evidence reels">
-      {sampleReels.map((reel) => (
-        <ReelCard key={reel._id} reel={reel} />
-      ))}
-    </section>
-  )
+  if (activeTab === 'evidence') return <EvidenceGrid clips={sampleClips} />
+  if (activeTab === 'timeline') return <CaseTimeline />
+  return <ReelsSection />
 }
 
+// App reads no context, so state changes never re-render the header.
 function App() {
-  const { theme } = useContext(AppStateContext)
-
   return (
-    <div className="app-shell" data-theme={theme}>
+    <div className="app-shell">
       <main className="app-content">
         <header className="app-header">
           <div>
             <p className="eyebrow">UIT Lab 5 | Homework 1</p>
             <h1>#JusticeForHimassTanVuu Evidence Archive</h1>
             <p className="intro">
-              Short-video evidence reels and an evidence archive for the community appeal.
+              Handcam reels with sample telemetry, community endorsements and a sourced case timeline.
             </p>
           </div>
           <ThemeToggle />

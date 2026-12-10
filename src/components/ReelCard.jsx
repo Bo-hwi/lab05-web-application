@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { EndorseButton } from './EndorseButton.jsx'
+import { RecoilTelemetryHud } from './RecoilTelemetryHud.jsx'
 
-export function ReelCard({ reel }) {
+export function ReelCard({ reel, endorsed = false }) {
   const cardRef = useRef(null)
   const videoRef = useRef(null)
   const [isMuted, setIsMuted] = useState(true)
+  const [isPlaying, setIsPlaying] = useState(false)
 
   useEffect(() => {
     const card = cardRef.current
@@ -17,9 +20,13 @@ export function ReelCard({ reel }) {
       ([entry]) => {
         if (entry.isIntersecting && entry.intersectionRatio >= 0.75) {
           video.play().catch(() => {
-            // The browser may reject automatic playback.
+            // Decision C12: unmuted autoplay was blocked; mute and retry once.
+            video.muted = true
+            setIsMuted(true)
+            video.play().catch(() => {})
           })
         } else {
+          // Free the decoder when the reel leaves the viewport.
           video.pause()
         }
       },
@@ -34,48 +41,63 @@ export function ReelCard({ reel }) {
     }
   }, [])
 
+  function togglePlayback() {
+    const video = videoRef.current
+    if (!video) return
+    if (video.paused) {
+      video.play().catch(() => {})
+    } else {
+      video.pause()
+    }
+  }
+
   return (
-    <article
-      ref={cardRef}
-      className="reel-card"
-      aria-labelledby={`title-${reel._id}`}
-    >
+    <article ref={cardRef} className="reel-card" aria-labelledby={`title-${reel._id}`}>
       <video
         ref={videoRef}
         className="reel-video"
-        src={reel.videoSrc}
+        src={reel.videoUrl}
         muted={isMuted}
         loop
         playsInline
         preload="metadata"
         aria-label={`${reel.title} video`}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
       />
 
       <div className="reel-overlay">
-        <div className="reel-marquee" aria-hidden="true">
-          <span>
-            EVIDENCE ARCHIVE | VERIFIED GAMEPLAY | HANDCAM REVIEW |
-            EVIDENCE ARCHIVE | VERIFIED GAMEPLAY | HANDCAM REVIEW |
-          </span>
-        </div>
-
-        <p className="reel-creator">{reel.creator}</p>
+        <p className="reel-creator">
+          {reel.player} · <span className="reel-stage">{reel.stage}</span>
+        </p>
         <h2 id={`title-${reel._id}`}>{reel.title}</h2>
-        <p>{reel.caption}</p>
 
-        <div className="reel-audio-controls">
-          <span className="reel-audio-status" aria-live="polite">
-            {isMuted ? 'Audio muted' : 'Audio on'}
-          </span>
+        <RecoilTelemetryHud telemetry={reel} />
+
+        <div className="reel-controls">
+          <button
+            type="button"
+            className="reel-control-button"
+            aria-pressed={isPlaying}
+            aria-label="Toggle reel playback"
+            onClick={togglePlayback}
+          >
+            {isPlaying ? 'Pause' : 'Play'}
+          </button>
 
           <button
             type="button"
-            className="reel-audio-button"
+            className="reel-control-button"
             onClick={() => setIsMuted((muted) => !muted)}
           >
             {isMuted ? 'Unmute audio' : 'Mute audio'}
           </button>
+          <span className="reel-audio-status" aria-live="polite">
+            {isMuted ? 'Audio muted' : 'Audio on'}
+          </span>
         </div>
+
+        <EndorseButton reelId={reel._id} endorsements={reel.endorsements} endorsed={endorsed} />
       </div>
     </article>
   )

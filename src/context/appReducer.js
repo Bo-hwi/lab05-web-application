@@ -1,21 +1,59 @@
 export const initialState = {
   theme: 'dark',
   activeTab: 'reels',
+  reels: [],
+  reelsStatus: 'idle',
+  reelsError: null,
+  filterPlayer: 'all',
+  filterStage: 'all',
+  currentPage: 1,
+  pageSize: 3,
+  endorsedIds: [],
 }
 
+function addOnce(ids, id) {
+  return ids.includes(id) ? ids : [...ids, id]
+}
+
+// Pure reducer: no fetch, no storage, no DOM. Same input → same output.
 export function appReducer(state, action) {
   switch (action.type) {
     case 'TOGGLE_THEME':
-      return {
-        ...state,
-        theme: state.theme === 'dark' ? 'light' : 'dark',
-      }
+      return { ...state, theme: state.theme === 'dark' ? 'light' : 'dark' }
 
     case 'SET_ACTIVE_TAB':
+      return { ...state, activeTab: action.payload }
+
+    case 'REELS_LOADING':
+      return { ...state, reelsStatus: 'loading', reelsError: null }
+
+    case 'REELS_LOADED':
+      return { ...state, reels: action.payload, reelsStatus: 'ready', reelsError: null }
+
+    case 'REELS_FAILED':
+      return { ...state, reelsStatus: 'error', reelsError: action.payload }
+
+    case 'SET_FILTER': {
+      const { key, value } = action.payload
+      if (key !== 'filterPlayer' && key !== 'filterStage') return state
+      // A new filter always starts from page 1.
+      return { ...state, [key]: value, currentPage: 1 }
+    }
+
+    case 'SET_PAGE':
+      return { ...state, currentPage: Math.max(1, action.payload) }
+
+    case 'REEL_ENDORSED': {
+      const updated = action.payload
       return {
         ...state,
-        activeTab: action.payload,
+        reels: state.reels.map((reel) => (reel._id === updated._id ? updated : reel)),
+        endorsedIds: addOnce(state.endorsedIds, updated._id),
       }
+    }
+
+    case 'REEL_ALREADY_ENDORSED':
+      return { ...state, endorsedIds: addOnce(state.endorsedIds, action.payload) }
 
     default:
       return state
