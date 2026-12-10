@@ -1,3 +1,4 @@
+import { AgentBridge } from './components/AgentBridge.jsx'
 import { CaseTimeline } from './components/CaseTimeline.jsx'
 import { EvidenceGrid } from './components/EvidenceGrid.jsx'
 import { ReelsSection } from './components/ReelsSection.jsx'
@@ -45,6 +46,7 @@ function ActiveSection() {
 function App() {
   return (
     <div className="app-shell">
+      <AgentBridge />
       <main className="app-content">
         <header className="app-header">
           <div>
