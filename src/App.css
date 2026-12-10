@@ -512,3 +512,39 @@ h1 {
   outline: 3px solid #ffffff;
   outline-offset: 3px;
 }
+
+/* Agent activity panel (dual interface). */
+.agent-panel {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.agent-panel-heading {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.agent-panel-status {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.agent-panel-list {
+  display: grid;
+  gap: 0.35rem;
+  max-height: 10rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.agent-panel-empty,
+.agent-entry time {
+  color: var(--muted);
+}

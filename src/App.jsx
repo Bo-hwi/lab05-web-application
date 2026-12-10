@@ -46,7 +46,6 @@ function ActiveSection() {
 function App() {
   return (
     <div className="app-shell">
-      <AgentBridge />
       <main className="app-content">
         <header className="app-header">
           <div>
@@ -59,6 +58,7 @@ function App() {
           <ThemeToggle />
         </header>
 
+        <AgentBridge />
         <SectionControls />
         <ActiveSection />
       </main>

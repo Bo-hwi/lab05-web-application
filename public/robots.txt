@@ -1,0 +1,17 @@
+# Crawlers may read the site and the agent directory.
+# The JSON API is for the app and for agents acting for a present user, not for bulk crawling.
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Disallow: /api/
+
+# AI training crawlers: same rules. The archive concerns real people;
+# sample telemetry must not be harvested as fact.
+User-agent: GPTBot
+Disallow: /api/
+
+User-agent: ClaudeBot
+Disallow: /api/
+
+User-agent: Google-Extended
+Disallow: /api/
