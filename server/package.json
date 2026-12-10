@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "node --watch index.js",
+    "dev:memory": "node dev-memory.js",
     "start": "node index.js",
     "seed": "node seed.js",
     "test": "node --test"
