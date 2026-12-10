@@ -1,0 +1,34 @@
+import cors from 'cors'
+import express from 'express'
+import { reelsRouter } from './routes/reels.js'
+
+export function createApp({ clientOrigin = 'http://localhost:5173' } = {}) {
+  const app = express()
+
+  // Render and other hosts sit behind one proxy hop.
+  app.set('trust proxy', 1)
+  app.use(cors({ origin: clientOrigin }))
+  app.use(express.json({ limit: '10kb' }))
+
+  app.get('/api/health', (req, res) => {
+    res.json({ status: 'ok' })
+  })
+
+  app.use(reelsRouter)
+
+  app.use((req, res) => {
+    res.status(404).json({ error: 'Not found' })
+  })
+
+  // Express 5 sends rejected promises here. Always answer in JSON.
+  app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err)
+    if (err.type === 'entity.parse.failed') {
+      return res.status(400).json({ error: 'Malformed JSON body' })
+    }
+    console.error(err)
+    res.status(500).json({ error: 'Internal server error' })
+  })
+
+  return app
+}
