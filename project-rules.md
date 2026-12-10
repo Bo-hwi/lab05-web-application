@@ -7,6 +7,7 @@ These rules apply to every homework branch and to every AI assistant used on thi
 - Never commit real credentials. Only `.env.example` files are tracked; `.env` and `.env.*` are ignored at every depth.
 - Client variables use the `VITE_` prefix and must be safe to expose in the browser bundle.
 - Server secrets live only in `server/.env` locally and in the hosting provider's environment settings.
+- Use the standard `mongodb://host1,host2,host3/...` connection string, not `mongodb+srv://`, while advisory GHSA-qmhq (SRV validation) is unpatched in the Mongoose 8 driver line.
 - Before pushing, run `git grep -nE "AIza[0-9A-Za-z_-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY|mongodb\+srv://[^<[:space:]]+:[^@[:space:]]+@"` and expect exit code 1 (no match). The pattern matches real key shapes only, so it does not match its own documentation. A committed secret costs 20 points (slide 33).
 
 ## 2. Pinned versions
