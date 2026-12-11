@@ -9,16 +9,43 @@ import './ChatWorkspace.css'
 
 const timeFormat = new Intl.DateTimeFormat('en-GB', { timeStyle: 'short' })
 
+const SIGN_IN_HINTS = {
+  'auth/popup-blocked': 'The browser blocked the sign-in popup. Allow popups for this site and try again.',
+  'auth/popup-closed-by-user': 'The sign-in popup was closed before finishing.',
+  'auth/unauthorized-domain': 'This domain is not in Firebase Authentication → Settings → Authorized domains.',
+  'auth/operation-not-allowed': 'Google sign-in is disabled in Firebase Authentication → Sign-in method.',
+  'auth/configuration-not-found': 'Google sign-in is not enabled for this Firebase project.',
+  'auth/invalid-api-key': 'VITE_FIREBASE_API_KEY is wrong.',
+}
+
 function AuthControls({ auth }) {
+  const [error, setError] = useState('')
+
   if (!auth.available) {
     return <p className="chat-auth-note">Sign-in is not configured; chat is read-only.</p>
   }
   if (!auth.ready) return <p className="chat-auth-note">Checking sign-in…</p>
   if (!auth.user) {
     return (
-      <button type="button" className="control chat-auth-button" onClick={() => auth.signIn().catch(() => {})}>
-        Sign in with Google
-      </button>
+      <div className="chat-auth">
+        <button
+          type="button"
+          className="control chat-auth-button"
+          onClick={() => {
+            setError('')
+            auth.signIn().catch((err) => {
+              console.error('Google sign-in failed:', err)
+              const code = err?.code ?? 'unknown'
+              setError(`Sign-in failed (${code}). ${SIGN_IN_HINTS[code] ?? err?.message ?? ''}`)
+            })
+          }}
+        >
+          Sign in with Google
+        </button>
+        <p className="chat-auth-error" role="alert">
+          {error}
+        </p>
+      </div>
     )
   }
   return (

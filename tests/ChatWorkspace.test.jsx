@@ -134,6 +134,23 @@ describe('ChatWorkspace', () => {
     expect(within(list).getByText('moderator')).toBeTruthy()
   })
 
+  it('shows why Google sign-in failed instead of failing silently', async () => {
+    const auth = fakeAuth(null)
+    auth.signIn = vi.fn(async () => {
+      throw Object.assign(new Error('Firebase: Error (auth/unauthorized-domain).'), { code: 'auth/unauthorized-domain' })
+    })
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    render(
+      <AppProvider>
+        <ChatWorkspace authApi={auth} />
+      </AppProvider>,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in with Google' }))
+
+    expect((await screen.findByRole('alert')).textContent).toMatch(/auth\/unauthorized-domain.*Authorized domains/)
+  })
+
   it('reports a rejected send without losing the draft', async () => {
     fetch.mockImplementation(async (url, init) =>
       init?.method === 'POST'
