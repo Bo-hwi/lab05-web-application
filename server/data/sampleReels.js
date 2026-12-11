@@ -1,6 +1,7 @@
 // SAMPLE DATA ONLY. Telemetry values are invented for the UI demo and are
-// not real match data. The video is the public W3C Sintel trailer.
-const sampleVideo = 'https://media.w3.org/2010/05/sintel/trailer.mp4'
+// not real match data. The video is MDN's CC0 sample clip (the W3C Sintel trailer
+// started answering 403, see the Homework 3 audit).
+const sampleVideo = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
 
 export const sampleReels = [
   { title: 'Sample clip 1: opening rotation', player: 'Himass', stage: 'qualifier', fps: 60, verticalRecoilDeg: 14.2, syncOffsetMs: 0, capturedAt: '2026-08-19T10:00:00Z' },

@@ -7,6 +7,7 @@ export function ReelCard({ reel, endorsed = false }) {
   const videoRef = useRef(null)
   const [isMuted, setIsMuted] = useState(true)
   const [isPlaying, setIsPlaying] = useState(false)
+  const [videoFailed, setVideoFailed] = useState(false)
 
   useEffect(() => {
     const card = cardRef.current
@@ -64,7 +65,14 @@ export function ReelCard({ reel, endorsed = false }) {
         aria-label={`${reel.title} video`}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
+        onError={() => setVideoFailed(true)}
       />
+
+      {videoFailed && (
+        <p className="reel-video-fallback" role="status">
+          Video unavailable. The telemetry and endorsements below still work.
+        </p>
+      )}
 
       <div className="reel-overlay">
         <p className="reel-creator">

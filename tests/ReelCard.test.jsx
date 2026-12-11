@@ -121,6 +121,15 @@ describe('ReelCard', () => {
     expect(screen.getByText('Audio on')).toBeTruthy()
   })
 
+  it('shows a fallback message when the video fails to load', () => {
+    const { container } = renderCard()
+    expect(screen.queryByText(/Video unavailable/)).toBeNull()
+
+    fireEvent.error(container.querySelector('video'))
+
+    expect(screen.getByText(/Video unavailable/).getAttribute('role')).toBe('status')
+  })
+
   it('shows "Already endorsed" when the API answers 409', async () => {
     const fetchMock = vi.fn(async () => ({ ok: false, status: 409, json: async () => ({}) }))
     vi.stubGlobal('fetch', fetchMock)
