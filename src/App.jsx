@@ -1,4 +1,5 @@
 import { AgentBridge } from './components/AgentBridge.jsx'
+import { lazy, Suspense } from 'react'
 import { CaseTimeline } from './components/CaseTimeline.jsx'
 import { EvidenceGrid } from './components/EvidenceGrid.jsx'
 import { ReelsSection } from './components/ReelsSection.jsx'
@@ -7,10 +8,14 @@ import { useAppDispatch, useAppState } from './context/hooks.js'
 import { sampleClips } from './data/clips.js'
 import './App.css'
 
+// Firebase and pusher-js load only when the chat tab opens.
+const ChatWorkspace = lazy(() => import('./components/ChatWorkspace.jsx'))
+
 const TABS = [
   { value: 'reels', label: 'Reels' },
   { value: 'evidence', label: 'Evidence' },
   { value: 'timeline', label: 'Case timeline' },
+  { value: 'chat', label: 'Chat rooms' },
 ]
 
 function SectionControls() {
@@ -39,6 +44,13 @@ function ActiveSection() {
 
   if (activeTab === 'evidence') return <EvidenceGrid clips={sampleClips} />
   if (activeTab === 'timeline') return <CaseTimeline />
+  if (activeTab === 'chat') {
+    return (
+      <Suspense fallback={<p className="feed-status">Loading chat…</p>}>
+        <ChatWorkspace />
+      </Suspense>
+    )
+  }
   return <ReelsSection />
 }
 
