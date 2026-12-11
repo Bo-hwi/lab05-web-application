@@ -5,6 +5,7 @@ import 'dotenv/config'
 import { randomBytes } from 'node:crypto'
 import { MongoMemoryServer } from 'mongodb-memory-server'
 import { createApp } from './app.js'
+import { createFirebaseTokenVerifier } from './lib/firebaseAdmin.js'
 import { sampleReels } from './data/sampleReels.js'
 import { connectDatabase, disconnectDatabase } from './db.js'
 import { AppealSignature } from './models/AppealSignature.js'
@@ -18,7 +19,11 @@ await connectDatabase(mongo.getUri())
 await Promise.all([EvidenceReel.init(), AppealSignature.init()])
 await EvidenceReel.insertMany(sampleReels)
 
-const app = createApp({ clientOrigin: process.env.CLIENT_ORIGIN, voterSalt })
+const app = createApp({
+  clientOrigin: process.env.CLIENT_ORIGIN,
+  voterSalt,
+  verifyIdToken: createFirebaseTokenVerifier(),
+})
 const server = app.listen(port, () => {
   console.log(`In-memory demo API with ${sampleReels.length} sample reels on http://localhost:${port}`)
 })

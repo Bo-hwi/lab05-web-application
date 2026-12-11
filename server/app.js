@@ -1,13 +1,16 @@
 import cors from 'cors'
 import express from 'express'
 import { createRateLimiter } from './middleware/rateLimit.js'
+import { createOptionalAuth, createRequireAuth } from './middleware/verifyFirebaseToken.js'
 import { createAgentRouter } from './routes/agent.js'
 import { createReelsRouter } from './routes/reels.js'
+import { createRoomsRouter } from './routes/rooms.js'
 
 export function createApp({
   clientOrigin = 'http://localhost:5173',
   voterSalt,
   rateLimit = { limit: 100, windowMs: 60_000 },
+  verifyIdToken = null,
 } = {}) {
   const app = express()
 
@@ -20,7 +23,8 @@ export function createApp({
     res.json({ status: 'ok' })
   })
 
-  app.use(createReelsRouter({ voterSalt }))
+  app.use(createReelsRouter({ voterSalt, optionalAuth: createOptionalAuth(verifyIdToken) }))
+  app.use(createRoomsRouter({ requireAuth: createRequireAuth(verifyIdToken) }))
   app.use(createAgentRouter({ rateLimiter: createRateLimiter(rateLimit) }))
 
   app.use((req, res) => {

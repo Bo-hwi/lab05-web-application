@@ -1,5 +1,6 @@
 import 'dotenv/config'
 import { createApp } from './app.js'
+import { createFirebaseTokenVerifier } from './lib/firebaseAdmin.js'
 import { connectDatabase } from './db.js'
 import { AppealSignature } from './models/AppealSignature.js'
 import { EvidenceReel } from './models/EvidenceReel.js'
@@ -14,6 +15,7 @@ await Promise.all([EvidenceReel.init(), AppealSignature.init()])
 const app = createApp({
   clientOrigin: process.env.CLIENT_ORIGIN,
   voterSalt: process.env.VOTER_SALT,
+  verifyIdToken: createFirebaseTokenVerifier(),
 })
 
 app.listen(port, () => {

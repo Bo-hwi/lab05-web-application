@@ -12,13 +12,15 @@ function readEnumFilter(value, allowed) {
   return { ok: true, value }
 }
 
-// Decision C2: no auth until Homework 3, so the voter is an anonymous UUID.
-// Only a salted hash is stored, never the raw id.
-export function hashVoter(voterSalt, voterId) {
-  return createHash('sha256').update(`${voterSalt}:${voterId.toLowerCase()}`).digest('hex')
+// Homework 1 decision C2: anonymous UUID voters. Homework 3 decision C10: a signed-in
+// user votes as their Firebase uid. Only a salted hash is stored, never the raw id.
+export function hashVoter(voterSalt, voterKey) {
+  return createHash('sha256').update(`${voterSalt}:${voterKey}`).digest('hex')
 }
 
-export function createReelsRouter({ voterSalt }) {
+const passThrough = (req, res, next) => next()
+
+export function createReelsRouter({ voterSalt, optionalAuth = passThrough }) {
   if (!voterSalt) {
     throw new Error('VOTER_SALT is not set. Add it to server/.env.')
   }
@@ -46,14 +48,14 @@ export function createReelsRouter({ voterSalt }) {
   })
 
   // Slide 19 route running the slide 30 signature lifecycle (decision C1).
-  router.patch('/api/v2/reels/:id/endorse', async (req, res) => {
+  router.patch('/api/v2/reels/:id/endorse', optionalAuth, async (req, res) => {
     const { id } = req.params
     const voterId = req.get('X-Voter-Id')
 
     if (!OBJECT_ID.test(id)) {
       return res.status(400).json({ error: 'Invalid reel id' })
     }
-    if (!voterId || !UUID.test(voterId)) {
+    if (!req.user && (!voterId || !UUID.test(voterId))) {
       return res.status(400).json({ error: 'X-Voter-Id header must be a UUID' })
     }
 
@@ -61,7 +63,8 @@ export function createReelsRouter({ voterSalt }) {
       return res.status(404).json({ error: 'Reel not found' })
     }
 
-    const voterHash = hashVoter(voterSalt, voterId)
+    const voterKey = req.user ? `uid:${req.user.uid}` : `anon:${voterId.toLowerCase()}`
+    const voterHash = hashVoter(voterSalt, voterKey)
 
     // 1. Insert attempt. The unique index { reelId, voterHash } rejects a repeat with E11000.
     let signature
